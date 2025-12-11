@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة التقنية المتطورة - حلول ويب احترافية</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+/* CSS Variables */
+:root {
+    --primary-color: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --secondary-color: #10b981;
+    --accent-color: #8b5cf6;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --bg-light: #f9fafb;
+    --bg-white: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Utility Classes */
+.gradient-text {
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Navbar Styles */
+.nav-bar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.logo-icon {
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+}
+
+.nav-link {
+    position: relative;
+    color: var(--text-dark);
+    font-weight: 600;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.cta-button {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.theme-toggle-btn {
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    background-color: #f3f4f6;
+    transition: background-color 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: #e5e7eb;
+}
+
+.mobile-menu-btn {
+    color: var(--text-dark);
+}
+
+.mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.mobile-nav-link {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+    background-color: #eff6ff;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, 
+        rgba(30, 58, 138, 0.95) 0%, 
+        rgba(37, 99, 235, 0.85) 50%,
+        rgba(59, 130, 246, 0.8) 100%), 
+        url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') center/cover no-repeat fixed;
+    color: white;
+    padding-top: 2.5rem;
+    padding-bottom: 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .hero-section {
+        padding-top: 5rem;
+        padding-bottom: 8rem;
+    }
+}
+
+.decorative-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(48px);
+}
+
+.circle-1 {
+    top: 2.5rem;
+    left: 2.5rem;
+    width: 18rem;
+    height: 18rem;
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.circle-2 {
+    bottom: 5rem;
+    right: 5rem;
+    width: 24rem;
+    height: 24rem;
+    background-color: rgba(139, 92, 246, 0.1);
+}
+
+.primary-btn {
+    background-color: white;
+    color: var(--primary-dark);
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2xl);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.primary-btn:hover {
+    background-color: #f3f4f6;
+    transform: scale(1.05);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-image-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+}
+
+.browser-window {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-2xl);
+}
+
+.browser-dots {
+    display: flex;
+    padding: 1rem;
+    gap: 0.5rem;
+}
+
+.browser-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.floating-card {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-2xl);
+    max-width: 20rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.card-icon {
+    width: 3rem;
+    height: 3rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.75rem;
+}
+
+/* Section Common Styles */
+.section-badge {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: var(--primary-dark);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .section-title {
+        font-size: 3rem;
+    }
+}
+
+.section-description {
+    color: var(--text-light);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.125rem;
+}
+
+/* About Section */
+.about-section {
+    background-color: var(--bg-white);
+    padding: 5rem 0;
+}
+
+.about-image {
+    width: 100%;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2xl);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1.5rem;
+    background: linear-gradient(135deg, var(--secondary-color), #059669);
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-2xl);
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    width: 2rem;
+    height: 2rem;
+    background-color: #dbeafe;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+}
+
+.vision-card,
+.mission-card {
+    border-radius: var(--radius-2xl);
+    padding: 2rem;
+}
+
+.vision-card {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+.mission-card {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+}
+
+.card-icon-large {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.vision-card .card-icon-large {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+}
+
+.mission-card .card-icon-large {
+    background: linear-gradient(135deg, var(--secondary-color), #059669);
+}
+
+/* Team Cards */
+.team-card {
+    background-color: var(--bg-white);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.team-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-2xl);
+}
+
+.team-image-container {
+    height: 16rem;
+    overflow: hidden;
+}
+
+.team-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-img {
+    transform: scale(1.1);
+}
+
+.team-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.team-social {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.social-icon {
+    color: #9ca3af;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--primary-color);
+}
+
+/* Projects Section */
+.projects-section {
+    background-color: #f9fafb;
+    padding: 5rem 0;
+}
+
+.projects-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background-color: #f3f4f6;
+}
+
+.filter-btn.active {
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    color: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.project-card {
+    background-color: var(--bg-white);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-2xl);
+}
+
+.project-image {
+    height: 14rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+.project-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+}
+
+.badge-website {
+    background-color: var(--primary-color);
+}
+
+.badge-ecommerce {
+    background-color: var(--secondary-color);
+}
+
+.badge-app {
+    background-color: var(--accent-color);
+}
+
+.badge-branding {
+    background-color: #f59e0b;
+}
+
+.project-content {
+    padding: 1.5rem;
+}
+
+.project-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.project-description {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: var(--primary-dark);
+}
+
+.project-date {
+    color: var(--text-light);
+    font-size: 0.875rem;
+}
+
+.load-more-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    font-weight: bold;
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.load-more-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Services Section */
+.services-section {
+    background-color: var(--bg-white);
+    padding: 5rem 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.service-card {
+    background-color: #f9fafb;
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-2xl);
+}
+
+.service-icon {
+    width: 4rem;
+    height: 4rem;
+    background-color: #dbeafe;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.service-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.service-description {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.service-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.service-link:hover {
+    color: var(--primary-dark);
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    background-color: #f9fafb;
+    padding: 5rem 0;
+}
+
+.testimonial-card {
+    background: linear-gradient(145deg, #ffffff, #f3f4f6);
+    border-radius: var(--radius-2xl);
+    padding: 2rem;
+    box-shadow: 10px 10px 20px #d1d5db, -10px -10px 20px #ffffff;
+    height: 100%;
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-img {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-left: 1rem;
+}
+
+.testimonial-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+}
+
+.testimonial-position {
+    color: var(--text-light);
+}
+
+.testimonial-text {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.testimonial-rating {
+    display: flex;
+    color: #fbbf24;
+}
+
+/* Contact Section */
+.contact-section {
+    background-color: var(--bg-white);
+    padding: 5rem 0;
+}
+
+.contact-subtitle {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 1rem;
+    flex-shrink: 0;
+}
+
+.contact-item-title {
+    font-weight: bold;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+}
+
+.contact-item-text {
+    color: var(--text-light);
+}
+
+.social-title {
+    font-weight: bold;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #dbeafe;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background-color: var(--primary-color);
+}
+
+.social-link:hover i {
+    color: white;
+}
+
+.contact-form-container {
+    background: linear-gradient(135deg, #f9fafb, #ffffff);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    padding: 2rem;
+}
+
+@media (min-width: 768px) {
+    .contact-form-container {
+        padding: 3rem;
+    }
+}
+
+.contact-form-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+    .contact-grid {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    font-weight: bold;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.submit-btn:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    font-weight: medium;
+}
+
+.form-message.hidden {
+    display: none;
+}
+
+/* Footer */
+.footer {
+    background-color: #111827;
+    color: white;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-description {
+    color: #9ca3af;
+    margin-bottom: 1.5rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-social-icon {
+    color: #9ca3af;
+    transition: color 0.3s ease;
+}
+
+.footer-social-icon:hover {
+    color: white;
+}
+
+.footer-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 1rem;
+}
+
+.footer-link {
+    color: #9ca3af;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+.footer-newsletter-text {
+    color: #9ca3af;
+    margin-bottom: 1.5rem;
+}
+
+.newsletter-form {
+    display: flex;
+}
+
+.newsletter-input {
+    background-color: #374151;
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    flex-grow: 1;
+    border: none;
+}
+
+.newsletter-input:focus {
+    outline: none;
+}
+
+.newsletter-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+    background: linear-gradient(135deg, var(--primary-dark), #1e40af);
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    padding-top: 2rem;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* Floating Buttons */
+.back-to-top-btn,
+.whatsapp-btn {
+    position: fixed;
+    bottom: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-xl);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    z-index: 40;
+}
+
+.back-to-top-btn {
+    left: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+}
+
+.back-to-top-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, var(--primary-dark), #1e40af);
+}
+
+.whatsapp-btn {
+    right: 1.5rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* Animation Classes */
+.fade-in,
+.slide-in-left,
+.slide-in-right {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in {
+    transform: translateY(30px);
+}
+
+.slide-in-left {
+    transform: translateX(50px);
+}
+
+.slide-in-right {
+    transform: translateX(-50px);
+}
+
+.fade-in.visible,
+.slide-in-left.visible,
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translate(0);
+}
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+    <!-- شريط التنقل -->
+    <nav class="nav-bar">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <div class="logo-icon">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <a href="#" class="text-2xl font-black text-gray-900">Tech<span class="gradient-text">Pro</span></a>
+                        <p class="text-xs text-gray-500 -mt-1">حلول ويب احترافية</p>
+                    </div>
+                </div>
+                
+                <!-- قائمة التنقل للأجهزة الكبيرة -->
+                <div class="hidden lg:flex items-center space-x-8 space-x-reverse">
+                    <a href="#home" class="nav-link active">الرئيسية</a>
+                    <a href="#services" class="nav-link">خدماتنا</a>
+                    <a href="#about" class="nav-link">من نحن</a>
+                    <a href="#projects" class="nav-link">مشاريعنا</a>
+                    <a href="#testimonials" class="nav-link">آراء العملاء</a>
+                    <a href="#contact" class="nav-link">اتصل بنا</a>
+                    <a href="#contact" class="cta-button">
+                        <i class="fas fa-paper-plane ml-2"></i>طلب عرض سعر
+                    </a>
+                </div>
+                
+                <!-- زر القائمة المنسدلة للأجهزة الصغيرة -->
+                <div class="lg:hidden flex items-center space-x-4 space-x-reverse">
+                    <!-- <button id="theme-toggle" class="theme-toggle-btn">
+                        <i class="fas fa-moon text-gray-700"></i>
+                    </button> -->
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- القائمة المنسدلة للأجهزة الصغيرة -->
+            <div id="mobile-menu" class="mobile-menu hidden">
+                <a href="#home" class="mobile-nav-link">
+                    <i class="fas fa-home ml-3 text-blue-600"></i>الرئيسية
+                </a>
+                <a href="#services" class="mobile-nav-link">
+                    <i class="fas fa-cogs ml-3 text-blue-600"></i>خدماتنا
+                </a>
+                <a href="#about" class="mobile-nav-link">
+                    <i class="fas fa-info-circle ml-3 text-blue-600"></i>من نحن
+                </a>
+                <a href="#projects" class="mobile-nav-link">
+                    <i class="fas fa-project-diagram ml-3 text-blue-600"></i>مشاريعنا
+                </a>
+                <a href="#testimonials" class="mobile-nav-link">
+                    <i class="fas fa-comments ml-3 text-blue-600"></i>آراء العملاء
+                </a>
+                <a href="#contact" class="mobile-nav-link">
+                    <i class="fas fa-phone ml-3 text-blue-600"></i>اتصل بنا
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero-section">
+        <!-- عناصر زخرفية -->
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="slide-in-right">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+                        <span class="block" id="typing-effect"></span>
+                    </h1>
+                    <p class="text-xl mb-10 opacity-90 max-w-2xl">نحول أفكارك إلى واقع رقمي متميز. نوفر حلول ويب متكاملة للشركات تساعدك على التميز في سوق العمل وزيادة أرباحك.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <a href="#contact" class="primary-btn">
+                            <i class="fas fa-rocket ml-2"></i> ابدأ مشروعك الآن
+                        </a>
+                        <a href="#about" class="secondary-btn">
+                            <i class="fas fa-users ml-2"></i> تعرف علينا أكثر
+                        </a>
+                    </div>
+                    
+                    <!-- إحصائيات -->
+                    <div class="grid grid-cols-3 gap-6 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2">+150</div>
+                            <div class="text-sm opacity-80">مشروع ناجح</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2">+98%</div>
+                            <div class="text-sm opacity-80">رضا العملاء</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2">24/7</div>
+                            <div class="text-sm opacity-80">دعم فني</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-in-left">
+                    <div class="relative">
+                        <div class="hero-image-container">
+                            <div class="browser-window">
+                                <div class="browser-dots">
+                                    <div class="browser-dot bg-red-500"></div>
+                                    <div class="browser-dot bg-yellow-500"></div>
+                                    <div class="browser-dot bg-green-500"></div>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="موقع شركة" class="hero-img">
+                            </div>
+                        </div>
+                        
+                        <!-- بطاقة عائمة -->
+                        <div class="floating-card">
+                            <div class="flex items-center mb-3">
+                                <div class="card-icon">
+                                    <i class="fas fa-trophy text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold">جائزة التميز</div>
+                                    <div class="text-sm opacity-90">أفضل شركة ويب 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم "من نحن" -->
+    <section id="about" class="about-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="section-badge">من نحن</span>
+                <h2 class="section-title">قصتنا <span class="gradient-text">ورؤيتنا</span></h2>
+                <p class="section-description">نحن فريق من المحترفين الملتزمين بتحويل الأفكار إلى حلول رقمية متميزة تساعد الشركات على النمو والنجاح.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="فريق العمل" class="about-image">
+                        <div class="experience-badge">
+                            <div class="text-3xl font-bold mb-2">8+</div>
+                            <div class="text-lg">سنوات من الخبرة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-in-left">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">من نحن؟</h3>
+                    <p class="text-gray-700 mb-6 text-lg">نحن <span class="font-bold text-blue-600">TechPro</span>، شركة رائدة في مجال تطوير الويب وتصميم مواقع الشركات. تأسست عام 2015 بمهمة واضحة: تقديم حلول ويب احترافية تساعد الشركات على النمو في العالم الرقمي.</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <p class="text-gray-700">فريق من المطورين والمصممين ذوي الخبرة العالية</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <p class="text-gray-700">أكثر من 150 مشروع ناجح لشركات محلية ودولية</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <p class="text-gray-700">نهج عمل يركز على جودة التصميم وسهولة الاستخدام</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <p class="text-gray-700">دعم فني متواصل بعد تسليم المشروع</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="primary-btn inline-flex items-center">
+                        <i class="fas fa-handshake ml-2"></i> تعاون معنا
+                    </a>
+                </div>
+            </div>
+            
+            <!-- رؤيتنا ورسالتنا -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="vision-card">
+                    <div class="card-icon-large">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">رؤيتنا</h3>
+                    <p class="text-gray-700">أن نكون الشريك الرقمي المفضل للشركات الناشئة والمتوسطة في الشرق الأوسط، من خلال تقديم حلول ويب مبتكرة تسهم في تحويل التحديات إلى فرص نمو.</p>
+                </div>
+                
+                <div class="mission-card">
+                    <div class="card-icon-large">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">رسالتنا</h3>
+                    <p class="text-gray-700">توفير حلول ويب احترافية تساعد الشركات على تحقيق أهدافها التجارية، من خلال تصميم وتطوير مواقع وتطبيقات عالية الجودة، مع تقديم دعم فني متميز وخدمة عملاء استثنائية.</p>
+                </div>
+            </div>
+            
+            <!-- فريق العمل -->
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">فريق <span class="gradient-text">العمل</span></h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">نخبة من المختصين في مجالات التصميم والتطوير والتسويق الرقمي</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- عضو الفريق 1 -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="أحمد العلي" class="team-img">
+                    </div>
+                    <div class="team-info">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">أحمد العلي</h4>
+                        <p class="text-blue-600 font-medium mb-4">مدير تقني</p>
+                        <p class="text-gray-600 text-sm mb-4">خبرة 10 سنوات في تطوير الويب وإدارة المشاريع التقنية</p>
+                        <div class="team-social">
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- عضو الفريق 2 -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="سارة القحطاني" class="team-img">
+                    </div>
+                    <div class="team-info">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">سارة القحطاني</h4>
+                        <p class="text-blue-600 font-medium mb-4">مصممة واجهات المستخدم</p>
+                        <p class="text-gray-600 text-sm mb-4">متخصصة في تصميم تجارب المستخدم والواجهات التفاعلية</p>
+                        <div class="team-social">
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- عضو الفريق 3 -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="محمد الشمري" class="team-img">
+                    </div>
+                    <div class="team-info">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">محمد الشمري</h4>
+                        <p class="text-blue-600 font-medium mb-4">مطور ويب رئيسي</p>
+                        <p class="text-gray-600 text-sm mb-4">خبير في تطوير التطبيقات المعقدة وقواعد البيانات</p>
+                        <div class="team-social">
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- عضو الفريق 4 -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=928&q=80" alt="نورة العتيبي" class="team-img">
+                    </div>
+                    <div class="team-info">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">نورة العتيبي</h4>
+                        <p class="text-blue-600 font-medium mb-4">مديرة تسويق رقمي</p>
+                        <p class="text-gray-600 text-sm mb-4">متخصصة في استراتيجيات التسويق الرقمي وتحسين محركات البحث</p>
+                        <div class="team-social">
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم "مشاريعنا" -->
+    <section id="projects" class="projects-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="section-badge">مشاريعنا</span>
+                <h2 class="section-title">أعمالنا <span class="gradient-text">المميزة</span></h2>
+                <p class="section-description">استعرض مجموعة من المشاريع الناجحة التي قمنا بتنفيذها لعملائنا في مختلف المجالات</p>
+            </div>
+            
+            <!-- فلترة المشاريع -->
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="website">مواقع الشركات</button>
+                <button class="filter-btn" data-filter="ecommerce">متاجر إلكترونية</button>
+                <button class="filter-btn" data-filter="app">تطبيقات ويب</button>
+                <button class="filter-btn" data-filter="branding">هوية بصرية</button>
+            </div>
+            
+            <!-- مشاريع تفاعلية -->
+            <div class="projects-grid">
+                <!-- مشروع 1 -->
+                <div class="project-card" data-category="website">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1715&q=80" alt="موقع شركة مالية">
+                        <span class="project-badge badge-website">موقع شركة</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">شركة الاستثمار المالي</h3>
+                        <p class="project-description">موقع متكامل لشركة استثمارية مع نظام حجز مواعيد وتتبع الاستثمارات وتقارير مفصلة للعملاء.</p>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                عرض التفاصيل
+                                <i class="fas fa-arrow-left mr-2"></i>
+                            </a>
+                            <span class="project-date">يناير 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 2 -->
+                <div class="project-card" data-category="ecommerce">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="متجر إلكتروني">
+                        <span class="project-badge badge-ecommerce">متجر إلكتروني</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">متجر الأجهزة الإلكترونية</h3>
+                        <p class="project-description">متجر إلكتروني متكامل مع نظام دفع آمن وإدارة مخزون وتكامل مع شركات الشحن.</p>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                عرض التفاصيل
+                                <i class="fas fa-arrow-left mr-2"></i>
+                            </a>
+                            <span class="project-date">مارس 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 3 -->
+                <div class="project-card" data-category="app">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551836026-d5c2c0b4d8a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="تطبيق تعليمي">
+                        <span class="project-badge badge-app">تطبيق ويب</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">منصة التعليم الإلكتروني</h3>
+                        <p class="project-description">منصة تعليمية متكاملة مع نظام إدارة الدروس والاختبارات والتقييمات والاشتراكات.</p>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                عرض التفاصيل
+                                <i class="fas fa-arrow-left mr-2"></i>
+                            </a>
+                            <span class="project-date">مايو 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مشروع 4 -->
+                <div class="project-card" data-category="branding">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1742&q=80" alt="هوية بصرية">
+                        <span class="project-badge badge-branding">هوية بصرية</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">هوية بصرية لشركة عقارية</h3>
+                        <p class="project-description">تصميم هوية بصرية متكاملة تشمل الشعار والألوان والخطوط وتطبيقاتها على مختلف الوسائط.</p>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                عرض التفاصيل
+                                <i class="fas fa-arrow-left mr-2"></i>
+                            </a>
+                            <span class="project-date">يوليو 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- زر عرض المزيد -->
+            <div class="text-center mt-12">
+                <button id="load-more-projects" class="load-more-btn">
+                    <i class="fas fa-plus ml-2"></i> عرض المزيد من المشاريع
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="services-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="section-badge">خدماتنا</span>
+                <h2 class="section-title">حلول متكاملة <span class="gradient-text">لنمو أعمالك</span></h2>
+                <p class="section-description">نقدم مجموعة متكاملة من خدمات تطوير الويب والتسويق الرقمي التي تساعد شركتك على النمو في العالم الرقمي</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- خدمة 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="service-title">تصميم مواقع الشركات</h3>
+                    <p class="service-description">تصميم عصري وجذاب لموقع شركتك يعكس هويتك ويعزز مصداقيتك أمام عملائك.</p>
+                    <a href="#" class="service-link">اعرف المزيد →</a>
+                </div>
+                
+                <!-- خدمة 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="service-title">متاجر إلكترونية</h3>
+                    <p class="service-description">نطور متاجر إلكترونية متكاملة تساعدك على بيع منتجاتك وخدماتك عبر الإنترنت.</p>
+                    <a href="#" class="service-link">اعرف المزيد →</a>
+                </div>
+                
+                <!-- خدمة 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="service-title">تحسين محركات البحث</h3>
+                    <p class="service-description">نحسن ظهور موقعك في نتائج محركات البحث لزيادة الزيارات والعملاء المحتملين.</p>
+                    <a href="#" class="service-link">اعرف المزيد →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="section-badge">آراء العملاء</span>
+                <h2 class="section-title">ماذا يقول <span class="gradient-text">عملاؤنا</span></h2>
+                <p class="section-description">انطباعات عملائنا هي شهادتنا الحقيقية على جودة العمل والاحترافية التي نقدمها</p>
+            </div>
+            
+            <div class="swiper testimonials-swiper">
+                <div class="swiper-wrapper">
+                    <!-- رأي 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="عميل" class="testimonial-img">
+                                <div>
+                                    <h4 class="testimonial-name">أحمد السعدي</h4>
+                                    <p class="testimonial-position">مدير شركة التقنية المتطورة</p>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"لقد قام فريق TechPro بتحويل فكرتنا إلى موقع ويب مذهل. الاحترافية في العمل والاهتمام بالتفاصيل كانا ملحوظين. زادت مبيعاتنا بنسبة 40% بعد إطلاق الموقع."</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- رأي 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="عميل" class="testimonial-img">
+                                <div>
+                                    <h4 class="testimonial-name">سارة القحطاني</h4>
+                                    <p class="testimonial-position">مالكة متجر إلكتروني</p>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"المتجر الإلكتروني الذي قاموا بتطويره سهل الاستخدام وسريع. فريق الدعم كان متاحًا دائمًا للإجابة على استفساراتنا. أنصح بشدة بالتعامل معهم."</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- رأي 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="عميل" class="testimonial-img">
+                                <div>
+                                    <h4 class="testimonial-name">محمد الشمري</h4>
+                                    <p class="testimonial-position">رئيس مجلس إدارة</p>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"تعاملنا مع العديد من شركات الويب، ولكن TechPro كانت الأفضل من حيث الجودة والسعر. موقعنا الجوهرة يعكس احترافيتهم واهتمامهم بتفاصيل العمل."</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section id="contact" class="contact-section">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 fade-in">
+                    <span class="section-badge">اتصل بنا</span>
+                    <h2 class="section-title">دعنا <span class="gradient-text">نساعدك</span></h2>
+                    <p class="section-description">نحن هنا لمساعدتك في تطوير موقع شركتك. اتصل بنا للحصول على استشارة مجانية.</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <!-- معلومات التواصل -->
+                    <div class="fade-in">
+                        <h3 class="contact-subtitle">تواصل معنا</h3>
+                        
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="contact-item-title">العنوان</h4>
+                                    <p class="contact-item-text">الرياض، حي العليا، المملكة العربية السعودية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="contact-item-title">الهاتف</h4>
+                                    <p class="contact-item-text">+966 11 123 4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="contact-item-title">البريد الإلكتروني</h4>
+                                    <p class="contact-item-text">info@techpro.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12">
+                            <h4 class="social-title">مواقع التواصل الاجتماعي</h4>
+                            <div class="social-links">
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-twitter text-blue-600"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-linkedin-in text-blue-600"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-instagram text-blue-600"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-whatsapp text-blue-600"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- نموذج الاتصال -->
+                    <div class="contact-form-container">
+                        <form id="contact-form" class="contact-form">
+                            <h3 class="contact-form-title">أرسل رسالة</h3>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">الاسم الكامل *</label>
+                                    <input type="text" id="name" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email" class="form-label">البريد الإلكتروني *</label>
+                                    <input type="email" id="email" class="form-input" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="company" class="form-label">اسم الشركة</label>
+                                    <input type="text" id="company" class="form-input">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">رقم الهاتف *</label>
+                                    <input type="tel" id="phone" class="form-input" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service" class="form-label">نوع الخدمة المطلوبة</label>
+                                <select id="service" class="form-input">
+                                    <option value="">اختر خدمة</option>
+                                    <option value="website">موقع شركة</option>
+                                    <option value="ecommerce">متجر إلكتروني</option>
+                                    <option value="seo">تحسين محركات البحث</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">الرسالة *</label>
+                                <textarea id="message" rows="5" class="form-input" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane ml-2"></i> إرسال الرسالة
+                            </button>
+                            
+                            <div id="form-message" class="form-message hidden"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <a href="#" class="text-2xl font-black">Tech<span class="text-blue-400">Pro</span></a>
+                    </div>
+                    <p class="footer-description">نحن متخصصون في تصميم وتطوير مواقع الشركات التي تساعد على نمو الأعمال وزيادة المبيعات وتحقيق النجاح في العالم الرقمي.</p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-icon"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> الرئيسية</a></li>
+                        <li><a href="#services" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> خدماتنا</a></li>
+                        <li><a href="#about" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> من نحن</a></li>
+                        <li><a href="#projects" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> مشاريعنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> مواقع الشركات</a></li>
+                        <li><a href="#" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> المتاجر الإلكترونية</a></li>
+                        <li><a href="#" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> تحسين محركات البحث</a></li>
+                        <li><a href="#" class="footer-link"><i class="fas fa-chevron-left ml-2 text-xs"></i> إدارة وسائل التواصل</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">النشرة البريدية</h4>
+                    <p class="footer-newsletter-text">اشترك في نشرتنا البريدية لتصلك آخر أخبارنا وعروضنا الحصرية.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="newsletter-input">
+                        <button class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 شركة TechPro. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- أزرار إضافية -->
+    <button id="back-to-top" class="back-to-top-btn hidden">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+    
+    <button id="whatsapp-btn" class="whatsapp-btn">
+        <i class="fab fa-whatsapp text-xl"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // تهيئة Swiper لآراء العملاء
+let swiper = null;
+
+function initSwiper() {
+    swiper = new Swiper('.testimonials-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 2,
+            },
+            1024: {
+                slidesPerView: 3,
+            },
+        },
+    });
+}
+
+// DOM العناصر
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+const loadMoreBtn = document.getElementById('load-more-projects');
+const contactForm = document.getElementById('contact-form');
+const backToTopBtn = document.getElementById('back-to-top');
+const whatsappBtn = document.getElementById('whatsapp-btn');
+const navLinks = document.querySelectorAll('.nav-link');
+
+// تهيئة التطبيق
+document.addEventListener('DOMContentLoaded', function() {
+    initSwiper();
+    setupEventListeners();
+    startTypingEffect();
+    checkScrollOnLoad();
+});
+
+// إعداد المستمعين للأحداث
+function setupEventListeners() {
+    // القائمة المتنقلة
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // فلترة المشاريع
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', filterProjects);
+    });
+
+    // تحميل المزيد من المشاريع
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', loadMoreProjects);
+    }
+
+    // نموذج الاتصال
+    if (contactForm) {
+        contactForm.addEventListener('submit', handleContactForm);
+    }
+
+    // زر العودة للأعلى
+    backToTopBtn.addEventListener('click', scrollToTop);
+    
+    // زر الواتساب
+    whatsappBtn.addEventListener('click', openWhatsApp);
+
+    // الانتقال السلس
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', smoothScroll);
+    });
+
+    // تحديث الرابط النشط في شريط التنقل
+    window.addEventListener('scroll', updateActiveNavLink);
+
+    // تأثيرات التمرير
+    window.addEventListener('scroll', checkScroll);
+    window.addEventListener('load', checkScroll);
+}
+
+// تبديل القائمة المتنقلة
+function toggleMobileMenu() {
+    mobileMenu.classList.toggle('hidden');
+    const icon = mobileMenuBtn.querySelector('i');
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-times');
+}
+
+// إغلاق القائمة المتنقلة
+function closeMobileMenu() {
+    mobileMenu.classList.add('hidden');
+    const icon = mobileMenuBtn.querySelector('i');
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+}
+
+// فلترة المشاريع
+function filterProjects(e) {
+    const filter = e.target.dataset.filter;
+    
+    // تحديث الأزرار النشطة
+    filterBtns.forEach(btn => btn.classList.remove('active'));
+    e.target.classList.add('active');
+    
+    // تصفية المشاريع
+    projectCards.forEach(card => {
+        const category = card.dataset.category;
+        
+        if (filter === 'all' || category === filter) {
+            card.style.display = 'block';
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.display = 'none';
+            }, 300);
+        }
+    });
+}
+
+// تحميل المزيد من المشاريع
+function loadMoreProjects() {
+    const btn = loadMoreBtn;
+    const originalText = btn.innerHTML;
+    
+    // محاكاة التحميل
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> جاري التحميل...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        // مشاريع جديدة (محاكاة)
+        const projectsContainer = document.querySelector('.projects-grid');
+        const newProjects = `
+            <div class="project-card fade-in" data-category="website">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1742&q=80" alt="موقع طبي">
+                    <span class="project-badge badge-website">موقع شركة</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">موقع عيادة طبية متخصصة</h3>
+                    <p class="project-description">موقع متكامل لعيادة طبية مع نظام حجز مواعيد وإدارة المرضى واستشارات عبر الإنترنت.</p>
+                    <div class="project-footer">
+                        <a href="#" class="project-link">
+                            عرض التفاصيل
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                        <span class="project-date">ديسمبر 2023</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card fade-in" data-category="app">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="تطبيق رياضي">
+                    <span class="project-badge badge-app">تطبيق ويب</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">منصة اللياقة البدنية</h3>
+                    <p class="project-description">تطبيق ويب لمتابعة التمارين الرياضية والتغذية مع إحصائيات وتقارير تفصيلية.</p>
+                    <div class="project-footer">
+                        <a href="#" class="project-link">
+                            عرض التفاصيل
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </a>
+                        <span class="project-date">فبراير 2024</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // إضافة المشاريع الجديدة
+        projectsContainer.innerHTML += newProjects;
+        
+        // إعادة إعداد المستمعين للمشاريع الجديدة
+        document.querySelectorAll('.project-card').forEach(card => {
+            if (!card.hasAttribute('data-listener-attached')) {
+                card.setAttribute('data-listener-attached', 'true');
+            }
+        });
+        
+        // تحديث تأثيرات التمرير
+        checkScroll();
+        
+        // رسالة نجاح
+        btn.innerHTML = '<i class="fas fa-check ml-2"></i> تم تحميل مشاريع جديدة';
+        btn.classList.add('bg-green-600', 'hover:bg-green-700');
+        
+        // إعادة الزر إلى حالته الأصلية بعد 3 ثوانٍ
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+            btn.disabled = false;
+        }, 3000);
+    }, 1500);
+}
+
+// إرسال نموذج الاتصال
+function handleContactForm(e) {
+    e.preventDefault();
+    
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    const formMessage = document.getElementById('form-message');
+    
+    // محاكاة الإرسال
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> جاري الإرسال...';
+    submitBtn.disabled = true;
+    
+    setTimeout(() => {
+        // نجاح الإرسال
+        formMessage.innerHTML = '<div class="p-4 bg-green-100 text-green-800 rounded-lg font-medium">تم إرسال رسالتك بنجاح! سنتواصل معك في أقرب وقت.</div>';
+        formMessage.classList.remove('hidden');
+        
+        // إعادة تعيين النموذج
+        contactForm.reset();
+        
+        // إعادة تعيين الزر
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // إخفاء الرسالة بعد 5 ثوانٍ
+        setTimeout(() => {
+            formMessage.classList.add('hidden');
+        }, 5000);
+    }, 2000);
+}
+
+// التمرير السلس
+function smoothScroll(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    
+    if (targetId === '#') return;
+    
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+        const offset = 80;
+        const targetPosition = targetElement.offsetTop - offset;
+        
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// تحديث الرابط النشط في شريط التنقل
+function updateActiveNavLink() {
+    const scrollPosition = window.scrollY;
+    
+    document.querySelectorAll('section').forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-blue-600');
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active', 'text-blue-600');
+                }
+            });
+        }
+    });
+    
+    // إظهار/إخفاء زر العودة للأعلى
+    if (scrollPosition > 300) {
+        backToTopBtn.classList.remove('hidden');
+    } else {
+        backToTopBtn.classList.add('hidden');
+    }
+}
+
+// التمرير إلى الأعلى
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// فتح الواتساب
+function openWhatsApp() {
+    window.open('https://wa.me/966551234567', '_blank');
+}
+
+// تأثير الكتابة
+function startTypingEffect() {
+    const text = "نحو عالم رقمي متميز لشركتك";
+    const typingElement = document.getElementById('typing-effect');
+    
+    if (!typingElement) return;
+    
+    let i = 0;
+    const speed = 100;
+    
+    function typeWriter() {
+        if (i < text.length) {
+            typingElement.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+    
+    // بدء التأثير بعد تأخير قصير
+    setTimeout(typeWriter, 500);
+}
+
+// التحقق من التمرير وتفعيل التأثيرات
+function checkScroll() {
+    const elements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .project-card');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementTop < windowHeight - 100) {
+            element.classList.add('visible');
+        }
+    });
+}
+
+// التحقق عند التحميل
+function checkScrollOnLoad() {
+    setTimeout(checkScroll, 100);
+}
+
+// تحديث Swiper عند تغيير حجم النافذة
+window.addEventListener('resize', function() {
+    if (swiper) {
+        swiper.update();
+    }
+});
+    </script>
+</body>
+</html>
